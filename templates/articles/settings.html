@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Article Settings – Article Maker{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold text-gray-800 mb-4">Article Generation Settings</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="mb-4 p-3 rounded {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="post" action="{{ url_for('articles.article_settings') }}" class="space-y-6 max-w-xl">
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-1">Articles Per Day</label>
+    <input type="number" name="articles_per_day" value="{{ articles_per_day }}" min="1" max="10" required class="w-full border border-gray-300 rounded px-3 py-2">
+    <p class="text-xs text-gray-500 mt-1">How many articles to generate per day (default: 1)</p>
+  </div>
+  
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-1">Days Interval</label>
+    <input type="number" name="days_interval" value="{{ days_interval }}" min="1" max="30" required class="w-full border border-gray-300 rounded px-3 py-2">
+    <p class="text-xs text-gray-500 mt-1">Days between article generations (default: 1)</p>
+  </div>
+  
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-1">Word Count Per Article</label>
+    <input type="number" name="word_count" value="{{ word_count }}" min="100" max="2000" required class="w-full border border-gray-300 rounded px-3 py-2">
+    <p class="text-xs text-gray-500 mt-1">Target word count for each article (default: 700)</p>
+  </div>
+  
+  <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Save Settings</button>
+</form>
+{% endblock %}

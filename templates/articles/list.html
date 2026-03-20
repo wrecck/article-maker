@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Articles – Article Maker{% endblock %}
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+  <h1 class="text-2xl font-semibold text-gray-800">Articles</h1>
+  <div class="flex gap-2">
+    <a href="{{ url_for('articles.article_settings') }}" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">Settings</a>
+    <a href="{{ url_for('articles.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Create Article</a>
+  </div>
+</div>
+
+<form method="get" action="{{ url_for('articles.list_articles') }}" class="flex gap-4 mb-6 items-center">
+  <label class="text-sm text-gray-600">Status</label>
+  <select name="status" class="border rounded px-3 py-1.5">
+    <option value="">All</option>
+    <option value="draft" {% if status_filter == 'draft' %}selected{% endif %}>Draft</option>
+    <option value="published" {% if status_filter == 'published' %}selected{% endif %}>Published</option>
+    <option value="queued" {% if status_filter == 'queued' %}selected{% endif %}>Queued</option>
+  </select>
+  <input type="hidden" name="page" value="1">
+  <button type="submit" class="bg-gray-200 px-4 py-1.5 rounded hover:bg-gray-300">Filter</button>
+</form>
+
+<p class="text-sm text-gray-600 mb-4">Total: {{ total }} articles</p>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
+        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Publish Date</th>
+        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Created</th>
+        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white divide-y divide-gray-200">
+      {% for article in articles %}
+      <tr>
+        <td class="px-4 py-3 text-sm text-gray-900">{{ article.title }}</td>
+        <td class="px-4 py-3 text-sm">
+          <span class="px-2 py-1 rounded text-xs {% if article.status == 'published' %}bg-green-100 text-green-800{% elif article.status == 'draft' %}bg-yellow-100 text-yellow-800{% else %}bg-gray-100 text-gray-800{% endif %}">
+            {{ article.status }}
+          </span>
+        </td>
+        <td class="px-4 py-3 text-sm text-gray-600">{{ article.publish_date or '-' }}</td>
+        <td class="px-4 py-3 text-sm text-gray-600">{{ article.created_at }}</td>
+        <td class="px-4 py-3 text-sm">
+          <a href="{{ url_for('articles.edit', article_id=article.id) }}" class="text-blue-600 hover:underline">Edit</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="5" class="px-4 py-6 text-center text-gray-500">No articles found</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if total > per_page %}
+<nav class="mt-6 flex gap-2 items-center">
+  {% if page > 1 %}
+  <a href="{{ url_for('articles.list_articles', page=page-1, per_page=per_page, status=status_filter) }}" class="text-blue-600 hover:underline">Previous</a>
+  {% endif %}
+  <span class="text-gray-600">Page {{ page }} of {{ (total / per_page)|round(0, 'ceil')|int }}</span>
+  {% if page * per_page < total %}
+  <a href="{{ url_for('articles.list_articles', page=page+1, per_page=per_page, status=status_filter) }}" class="text-blue-600 hover:underline">Next</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

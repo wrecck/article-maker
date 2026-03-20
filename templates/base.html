@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Article Maker{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  {% block body %}
+  <nav class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="{{ url_for('dashboard.dashboard') }}" class="text-xl font-semibold text-gray-800">Article Maker</a>
+      <div class="flex gap-4">
+        <a href="{{ url_for('dashboard.dashboard') }}" class="text-gray-600 hover:text-gray-900">Topics</a>
+        <a href="{{ url_for('articles.list_articles') }}" class="text-gray-600 hover:text-gray-900">Articles</a>
+        <a href="{{ url_for('articles.queue') }}" class="text-gray-600 hover:text-gray-900">Queue</a>
+        <a href="{{ url_for('settings_ui.settings_page') }}" class="text-gray-600 hover:text-gray-900">Settings</a>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+          <button type="submit" class="text-gray-600 hover:text-gray-900">Logout</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    {% block content %}{% endblock %}
+  </main>
+  {% endblock %}
+</body>
+</html>

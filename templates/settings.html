@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Settings – Article Maker{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold text-gray-800 mb-4">Settings</h1>
+
+<form method="post" action="{{ url_for('settings_ui.settings_page') }}" class="space-y-6 max-w-xl">
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-1">Keywords (one per line)</label>
+    <textarea name="keywords" rows="6" class="w-full border border-gray-300 rounded px-3 py-2">{{ keywords }}</textarea>
+    <p class="text-xs text-gray-500 mt-1">Used by the topic collection bot (e.g. build app for business, no-code website).</p>
+  </div>
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-1">Geo (country code)</label>
+    <input type="text" name="geo" value="{{ geo }}" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="US">
+  </div>
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-2">Sources</label>
+    <ul class="space-y-2">
+      {% for s in sources %}
+      <li class="flex items-center gap-2">
+        <input type="checkbox" name="source_{{ s.id }}" id="src_{{ s.id }}" {% if s.enabled %}checked{% endif %} class="rounded">
+        <label for="src_{{ s.id }}">{{ s.name }}</label>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Save</button>
+</form>
+{% endblock %}
